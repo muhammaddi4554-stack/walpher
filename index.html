@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalpherHub — Linux, Windows, macOS & Tabiat / Mashina Video Oboylar</title>
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --bg-card-hover: #18181f;
+      --border: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 16px 11px 40px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .os-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 32px 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .os-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .os-tab.os-big {
+      padding: 15px 26px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 14px;
+    }
+
+    .os-tab.os-big .count-pill {
+      font-size: 0.9rem;
+      padding: 4px 10px;
+    }
+
+    .os-tab:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+
+    .os-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .count-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tag-btn:hover, .tag-btn.active {
+      border-color: var(--text-main);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    main {
+      padding: 16px 32px 60px;
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      content-visibility: auto;
+      contain-intrinsic-size: 260px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #3f3f46;
+    }
+
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #141419;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .preview-box img, .preview-box canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .preview-box img {
+      transform: scale(1.04);
+    }
+
+    .badge-os {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .badge-res {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: rgba(99, 102, 241, 0.9);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-live {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-info h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #1f1f26;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .icon-btn.fav-active {
+      color: #f43f5e;
+      border-color: #f43f5e;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 960px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .desktop-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .desktop-screen img, .desktop-screen canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .os-overlay-linux {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      right: 14px;
+      height: 30px;
+      background: rgba(15, 15, 20, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 0.78rem;
+    }
+
+    .os-overlay-windows {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 38px;
+      background: rgba(20, 20, 28, 0.85);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+
+    .os-overlay-macos {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 44px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+    }
+
+    .modal-footer {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      header, .os-menu, .filter-bar, main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .os-tab.os-big {
+        padding: 12px 18px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="resetAll()">
+      <span>WalpherHub</span>
+      <span class="logo-badge">4K & Live Nature / Cars</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Oboy qidirish (masalan: Mashina, Tabiat, BMW, Tog'lar)..." oninput="renderWallpapers()" />
+    </div>
+  </header>
+
+  <nav class="os-menu" id="osMenu">
+    <button class="os-tab active" data-os="all" onclick="setOS('all', this)">
+      🌐 Barchasi <span class="count-pill">1870</span>
+    </button>
+    <button class="os-tab os-big" data-os="linux" onclick="setOS('linux', this)">
+      🐧 Linux <span class="count-pill">540</span>
+    </button>
+    <button class="os-tab os-big" data-os="windows" onclick="setOS('windows', this)">
+      🪟 Windows <span class="count-pill">520</span>
+    </button>
+    <button class="os-tab os-big" data-os="macos" onclick="setOS('macos', this)">
+      🍎 macOS <span class="count-pill">510</span>
+    </button>
+    <button class="os-tab os-big" data-os="video" onclick="setOS('video', this)">
+      🎬 Video Oboylar <span class="count-pill">300</span>
+    </button>
+    <button class="os-tab" data-os="fav" onclick="setOS('fav', this)">
+      ❤️ Sevimlilar <span class="count-pill" id="favCount">0</span>
+    </button>
+  </nav>
+
+  <div class="filter-bar">
+    <div class="tags" id="tagList">
+      <button class="tag-btn active" onclick="setTag('all', this)">#Barchasi</button>
+      <button class="tag-btn" onclick="setTag('Tabiat', this)">#Tabiat</button>
+      <button class="tag-btn" onclick="setTag('Mashinalar', this)">#Mashinalar</button>
+      <button class="tag-btn" onclick="setTag('Minimalizm', this)">#Minimalizm</button>
+      <button class="tag-btn" onclick="setTag('Qorong\'i', this)">#Qorong'i</button>
+      <button class="tag-btn" onclick="setTag('Kiberpank', this)">#Kiberpank</button>
+    </div>
+    <div style="color: var(--text-muted); font-size: 0.85rem;" id="resultStats">
+      Barchasi ko'rsatilmoqda: 1870 ta oboy
+    </div>
+  </div>
+
+  <main>
+    <div class="grid" id="wallpaperGrid"></div>
+  </main>
+
+  <div class="modal" id="previewModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong id="modalTitle">Oboy nomi</strong>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="desktop-screen" id="desktopScreen"></div>
+      <div class="modal-footer">
+        <div class="sim-controls">
+          <button class="tag-btn active" onclick="setSimOS('linux', this)">🐧 Hyprland / Linux</button>
+          <button class="tag-btn" onclick="setSimOS('windows', this)">🪟 Windows 11</button>
+          <button class="tag-btn" onclick="setSimOS('macos', this)">🍎 macOS</button>
+          <button class="tag-btn" onclick="setSimOS('clean', this)">Toza ekran</button>
+        </div>
+        <button class="btn-primary" id="modalDownloadBtn">⬇ Yuklab olish (4K)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tagsPool = ["Tabiat", "Mashinalar", "Minimalizm", "Qorong'i", "Kiberpank"];
+
+    // Tabiat va Sport Mashinalari uchun jonli sahnalar
+    const livePresets = [
+      { key: "night_car", name: "Midnight Supercar Highway", tag: "Mashinalar", seed: "sportscar" },
+      { key: "rain_nature", name: "Misty Pine Forest Rain", tag: "Tabiat", seed: "forest" },
+      { key: "drift_car", name: "Neon Drift GTR Night", tag: "Mashinalar", seed: "supercar" },
+      { key: "ocean_waves", name: "Alpine Lake & Snow Peaks", tag: "Tabiat", seed: "mountain" },
+      { key: "cyber_car", name: "Rainy Street Porsche 911", tag: "Mashinalar", seed: "porsche" },
+      { key: "waterfall", name: "Emerald Waterfall Mist", tag: "Tabiat", seed: "waterfall" }
+    ];
+
+    const wallpapers = [];
+
+    function generateCatalog() {
+      const configs = [
+        { os: "linux", label: "Linux", count: 540, prefix: "Arch & Hyprland" },
+        { os: "windows", label: "Windows", count: 520, prefix: "Fluent 11" },
+        { os: "macos", label: "macOS", count: 510, prefix: "Sonoma Pro" },
+        { os: "video", label: "Live Video", count: 300, prefix: "Live 4K" }
+      ];
+
+      let id = 1;
+      configs.forEach(cfg => {
+        for (let i = 1; i <= cfg.count; i++) {
+          const isVideo = cfg.os === "video";
+          const preset = livePresets[i % livePresets.length];
+          const tag = isVideo ? preset.tag : tagsPool[(id + i) % tagsPool.length];
+          const imgSeed = isVideo ? `${preset.seed}-${i}` : `${cfg.os}-${i}`;
+
+          wallpapers.push({
+            id: id++,
+            os: cfg.os,
+            osLabel: cfg.label,
+            title: isVideo ? `${preset.name} #${i}` : `${cfg.prefix} #${i}`,
+            tag: tag,
+            res: isVideo ? "LIVE 60FPS" : (i % 3 === 0 ? "5K" : "4K"),
+            isVideo: isVideo,
+            videoType: preset.key,
+            imgUrl: `https://picsum.photos/seed/${imgSeed}/800/500`
+          });
+        }
+      });
+    }
+
+    generateCatalog();
+
+    let currentOS = "all";
+    let currentTag = "all";
+    let favorites = JSON.parse(localStorage.getItem("walpherhub_favs") || "[]");
+    let activeItem = null;
+    let simOS = "linux";
+
+    function updateFavBadge() {
+      document.getElementById("favCount").textContent = favorites.length;
+    }
+
+    function setOS(os, btn) {
+      currentOS = os;
+      document.querySelectorAll(".os-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderWallpapers();
+    }
+
+    function setTag(tag, btn) {
+      currentTag = tag;
+      document.querySelectorAll("#tagList .tag-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderWallpapers();
+    }
+
+    function resetAll() {
+      document.getElementById("searchInput").value = "";
+      currentOS = "all";
+      currentTag = "all";
+      document.querySelectorAll(".os-tab").forEach((b, idx) => b.classList.toggle("active", idx === 0));
+      document.querySelectorAll("#tagList .tag-btn").forEach((b, idx) => b.classList.toggle("active", idx === 0));
+      renderWallpapers();
+    }
+
+    function toggleFav(id, e) {
+      e.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("walpherhub_favs", JSON.stringify(favorites));
+      updateFavBadge();
+      renderWallpapers();
+    }
+
+    // Tabiat (yomg'ir, tuman, suzuvchi bulutlar, barglar) va Mashina (trassa chiziqlari, neon faralar, tezlik effekti) jonli rendereri
+    function startRealisticLiveCanvas(canvas, type, imgUrl, isModal = false) {
+      if (canvas.dataset.running === "true") return;
+      canvas.dataset.running = "true";
+
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = isModal ? 960 : 480;
+      const h = canvas.height = isModal ? 540 : 300;
+
+      const bgImg = new Image();
+      bgImg.crossOrigin = "anonymous";
+      bgImg.src = imgUrl;
+
+      let t = 0;
+
+      // Yomg'ir tomchilari va yorug'lik uchqunlari
+      const particles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        speed: 3 + Math.random() * 5,
+        len: 8 + Math.random() * 14,
+        size: 1.5 + Math.random() * 2.5
+      }));
+
+      // Trassa va mashina chiroqlari (Mashinalar uchun)
+      const roadLines = Array.from({ length: 12 }, (_, i) => i / 12);
+
+      function render() {
+        if (!document.body.contains(canvas)) return;
+        if (!isModal && canvas.dataset.visible !== "true") {
+          canvas.dataset.running = "false";
+          return;
+        }
+
+        t += 0.016;
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Asosiy fon rasm (sekin kamera harakati / parallax zoom bilan)
+        if (bgImg.complete && bgImg.naturalWidth > 0) {
+          const zoom = 1.06 + Math.sin(t * 0.6) * 0.03;
+          const offsetX = Math.cos(t * 0.45) * 12;
+          const offsetY = Math.sin(t * 0.35) * 8;
+          const dw = w * zoom;
+          const dh = h * zoom;
+          ctx.drawImage(bgImg, (w - dw) / 2 + offsetX, (h - dh) / 2 + offsetY, dw, dh);
+        } else {
+          ctx.fillStyle = "#11131a";
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        const isCar = type.includes("car");
+
+        if (isCar) {
+          // Kechki trassa va sport mashina chiroqlari / harakati
+          const darkGrad = ctx.createLinearGradient(0, 0, 0, h);
+          darkGrad.addColorStop(0, "rgba(6, 8, 20, 0.35)");
+          darkGrad.addColorStop(0.65, "rgba(8, 10, 22, 0.45)");
+          darkGrad.addColorStop(1, "rgba(5, 6, 14, 0.85)");
+          ctx.fillStyle = darkGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Perspektiv shosse chiziqlari (tezlik hissi)
+          const horizonY = h * 0.62;
+          roadLines.forEach((p, idx) => {
+            const prog = (p + t * 0.55) % 1;
+            const y = horizonY + Math.pow(prog, 1.8) * (h - horizonY);
+            const lineW = 2 + prog * 6;
+            const lineH = 4 + prog * 18;
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.15 + prog * 0.65})`;
+            ctx.fillRect(w / 2 - lineW / 2, y, lineW, lineH);
+          });
+
+          // Mashina old LED faralari va orqa qizil neon izlari
+          const carX = w * 0.5 + Math.sin(t * 1.4) * (w * 0.14);
+          const carY = h * 0.78 + Math.cos(t * 2.8) * 3;
+
+          // Faralar nuri
+          const leftLight = ctx.createRadialGradient(carX - 42, carY, 2, carX - 42, carY, 55);
+          leftLight.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+          leftLight.addColorStop(0.3, "rgba(56, 189, 248, 0.55)");
+          leftLight.addColorStop(1, "transparent");
+          ctx.fillStyle = leftLight;
+          ctx.beginPath();
+          ctx.arc(carX - 42, carY, 55, 0, Math.PI * 2);
+          ctx.fill();
+
+          const rightLight = ctx.createRadialGradient(carX + 42, carY, 2, carX + 42, carY, 55);
+          rightLight.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+          rightLight.addColorStop(0.3, "rgba(56, 189, 248, 0.55)");
+          rightLight.addColorStop(1, "transparent");
+          ctx.fillStyle = rightLight;
+          ctx.beginPath();
+          ctx.arc(carX + 42, carY, 55, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tezlik uchqunlari (Motion streaks)
+          ctx.strokeStyle = "rgba(96, 165, 250, 0.45)";
+          ctx.lineWidth = 1.5;
+          particles.slice(0, 22).forEach(pt => {
+            pt.y += pt.speed * 1.8;
+            if (pt.y > h) {
+              pt.y = horizonY;
+              pt.x = Math.random() * w;
+            }
+            ctx.beginPath();
+            ctx.moveTo(pt.x, pt.y);
+            ctx.lineTo(pt.x + (pt.x - w / 2) * 0.08, pt.y + pt.len * 1.5);
+            ctx.stroke();
+          });
+
+        } else {
+          // Tabiat jonli effekti (Yomg'ir tomchilari, quyosh nuri va tuman suzishi)
+          const sunGlow = ctx.createRadialGradient(w * 0.25, h * 0.2, 10, w * 0.25, h * 0.2, w * 0.65);
+          sunGlow.addColorStop(0, "rgba(253, 224, 71, 0.16)");
+          sunGlow.addColorStop(1, "transparent");
+          ctx.fillStyle = sunGlow;
+          ctx.fillRect(0, 0, w, h);
+
+          if (type === "rain_nature" || type === "waterfall") {
+            // Yomg'ir va sharshara tomchilari
+            ctx.strokeStyle = "rgba(224, 242, 254, 0.45)";
+            ctx.lineWidth = 1.2;
+            particles.forEach(pt => {
+              pt.y += pt.speed * 1.6;
+              pt.x -= 0.8;
+              if (pt.y > h) {
+                pt.y = -15;
+                pt.x = Math.random() * w;
+              }
+              ctx.beginPath();
+              ctx.moveTo(pt.x, pt.y);
+              ctx.lineTo(pt.x - 2, pt.y + pt.len);
+              ctx.stroke();
+            });
+          } else {
+            // O'rmon va tog'lar ustida suzuvchi yorug'lik zarralari / tuman
+            particles.slice(0, 28).forEach((pt, idx) => {
+              pt.x += Math.sin(t + idx) * 0.5 + 0.4;
+              pt.y -= pt.speed * 0.18;
+              if (pt.y < 0) pt.y = h;
+              if (pt.x > w) pt.x = 0;
+              ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      render();
+    }
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const canvas = entry.target;
+        if (entry.isIntersecting) {
+          canvas.dataset.visible = "true";
+          startRealisticLiveCanvas(canvas, canvas.dataset.vtype, canvas.dataset.img, false);
+        } else {
+          canvas.dataset.visible = "false";
+        }
+      });
+    }, { rootMargin: "150px" });
+
+    function renderWallpapers() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("wallpaperGrid");
+
+      const filtered = wallpapers.filter(item => {
+        const matchOS = currentOS === "all"
+          ? true
+          : currentOS === "fav"
+            ? favorites.includes(item.id)
+            : item.os === currentOS;
+        const matchTag = currentTag === "all" || item.tag === currentTag;
+        const matchQuery = !query || item.title.toLowerCase().includes(query) || item.tag.toLowerCase().includes(query) || item.osLabel.toLowerCase().includes(query);
+        return matchOS && matchTag && matchQuery;
+      });
+
+      document.getElementById("resultStats").textContent = `Barchasi ko'rsatilmoqda: ${filtered.length} ta oboy`;
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach(item => {
+        const isFav = favorites.includes(item.id);
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <div class="preview-box" onclick="openPreview(${item.id})">
+            <span class="badge-os">${item.osLabel}</span>
+            <span class="badge-res ${item.isVideo ? 'badge-live' : ''}">${item.res}</span>
+            ${item.isVideo
+              ? `<canvas id="canvas-${item.id}" data-vtype="${item.videoType}" data-img="${item.imgUrl}"></canvas>`
+              : `<img src="${item.imgUrl}" alt="${item.title}" loading="lazy" />`
+            }
+          </div>
+          <div class="card-body">
+            <div class="card-info">
+              <h3>${item.title}</h3>
+              <p>#${item.tag}</p>
+            </div>
+            <div class="card-actions">
+              <button class="icon-btn ${isFav ? 'fav-active' : ''}" onclick="toggleFav(${item.id}, event)" title="Sevimlilarga qo'shish">
+                ${isFav ? '♥' : '♡'}
+              </button>
+              <button class="icon-btn" onclick="downloadWallpaper(${item.id})" title="Yuklab olish">
+                ⬇
+              </button>
+            </div>
+          </div>
+        `;
+        fragment.appendChild(card);
+      });
+
+      grid.innerHTML = "";
+      grid.appendChild(fragment);
+
+      document.querySelectorAll("canvas[data-vtype]").forEach(canvas => {
+        videoObserver.observe(canvas);
+      });
+    }
+
+    function openPreview(id) {
+      activeItem = wallpapers.find(w => w.id === id);
+      if (!activeItem) return;
+      document.getElementById("modalTitle").textContent = `${activeItem.title} (${activeItem.osLabel} • ${activeItem.res})`;
+      document.getElementById("modalDownloadBtn").onclick = () => downloadWallpaper(activeItem.id);
+      renderDesktopScreen();
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function setSimOS(os, btn) {
+      simOS = os;
+      document.querySelectorAll(".sim-controls .tag-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderDesktopScreen();
+    }
+
+    function renderDesktopScreen() {
+      const screen = document.getElementById("desktopScreen");
+      let overlayHTML = "";
+
+      if (simOS === "linux") {
+        overlayHTML = `
+          <div class="os-overlay-linux">
+            <span> [1] [2] [3] • Hyprland</span>
+            <span>18:26 • CPU 8% • RAM 3.6GB</span>
+          </div>`;
+      } else if (simOS === "windows") {
+        overlayHTML = `
+          <div class="os-overlay-windows">
+            <span>⊞</span> <span>🔍</span> <span>📁</span> <span>🌐</span> <span>⚙️</span>
+          </div>`;
+      } else if (simOS === "macos") {
+        overlayHTML = `
+          <div class="os-overlay-macos">
+            <span>😊</span> <span>🧭</span> <span>💬</span> <span>终端</span> <span>⚙️</span>
+          </div>`;
+      }
+
+      screen.innerHTML = `
+        ${activeItem.isVideo
+          ? `<canvas id="modal-canvas"></canvas>`
+          : `<img src="${activeItem.imgUrl}" alt="${activeItem.title}" />`
+        }
+        ${overlayHTML}
+      `;
+
+      if (activeItem.isVideo) {
+        const modalCanvas = document.getElementById("modal-canvas");
+        startRealisticLiveCanvas(modalCanvas, activeItem.videoType, activeItem.imgUrl, true);
+      }
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === "previewModal") {
+        document.getElementById("previewModal").classList.remove("open");
+      }
+    }
+
+    function downloadWallpaper(id) {
+      const item = wallpapers.find(w => w.id === id);
+      if (!item) return;
+
+      if (item.isVideo) {
+        const canvas = document.getElementById("modal-canvas") || document.getElementById(`canvas-${item.id}`);
+        if (canvas) {
+          const link = document.createElement("a");
+          link.download = `${item.title.replace(/\s+/g, "_")}_4K.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        }
+      } else {
+        window.open(item.imgUrl, "_blank");
+      }
+    }
+
+    updateFavBadge();
+    renderWallpapers();
+  </script>
+</body>
+</html>
